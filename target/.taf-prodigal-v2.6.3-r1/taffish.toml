@@ -1,0 +1,49 @@
+[package]
+name = "prodigal"
+kind = "tool"
+version = "2.6.3"
+release = 1
+license = "Apache-2.0"
+main = "src/main.taf"
+
+[repository]
+url = "https://github.com/taffish/prodigal"
+
+[meta]
+domain = "bio"
+categories = ["gene-prediction", "genome-annotation", "prokaryotic-genomics", "metagenomics"]
+keywords = ["Prodigal", "prodigal", "CDS", "gene prediction", "ORF", "prokaryotic", "metagenome", "GFF3", "GenBank", "protein translation"]
+description = "Prodigal 2.6.3 prokaryotic protein-coding gene prediction runtime."
+
+[command]
+name = "taf-prodigal"
+
+[runtime]
+pipe = true
+command_mode = true
+
+[container]
+image = "ghcr.io/taffish/prodigal:2.6.3-r1"
+dockerfile = "docker/Dockerfile"
+build_platforms = "linux/amd64,linux/arm64"
+
+[upstream]
+name = "Prodigal"
+type = "github"
+repo = "hyattpd/Prodigal"
+homepage = "https://github.com/hyattpd/Prodigal"
+release_url = "https://github.com/hyattpd/Prodigal/releases/tag/v2.6.3"
+downloads = "https://github.com/hyattpd/Prodigal/archive/refs/tags/v2.6.3.tar.gz"
+version = "2.6.3"
+license = "GPL-3.0-or-later"
+citation = "Hyatt et al. 2010"
+doi = "10.1186/1471-2105-11-119"
+pmid = "20211023"
+watch = "tags"
+strip_prefix = "v"
+
+[smoke]
+backend = "docker"
+timeout = 120
+exist = ["prodigal", "bash", "sh", "grep", "sed"]
+test = ["prodigal -v 2>&1 | grep -Fx 'Prodigal V2.6.3: February, 2016' >/dev/null && prodigal -h 2>&1 | grep -F 'Usage:  prodigal' >/dev/null && prodigal -h 2>&1 | grep -F -- '-p:  Select procedure (single or meta).' >/dev/null", "tmp=/tmp/taf-prodigal-core-$$; rm -rf \"$tmp\"; mkdir -p \"$tmp\"; seq=\"ATG\"; i=0; while [ \"$i\" -lt 300 ]; do seq=\"${seq}GCT\"; i=$((i+1)); done; seq=\"${seq}TAA\"; printf '>contig1\\n%s\\n' \"$seq\" > \"$tmp/tiny.fna\"; prodigal -p meta -q -i \"$tmp/tiny.fna\" -o \"$tmp/genes.gff\" -f gff -a \"$tmp/proteins.faa\" -d \"$tmp/genes.ffn\"; test -s \"$tmp/genes.gff\"; test -s \"$tmp/proteins.faa\"; test -s \"$tmp/genes.ffn\"; grep -F 'Prodigal_v2.6.3' \"$tmp/genes.gff\" >/dev/null; grep -F '>contig1_1' \"$tmp/proteins.faa\" >/dev/null; grep -F '>contig1_1' \"$tmp/genes.ffn\" >/dev/null; rm -rf \"$tmp\""]

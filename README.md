@@ -8,6 +8,10 @@ Prodigal predicts protein-coding genes in prokaryotic sequences and reports thei
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Prodigal 2.6.3 provides `prodigal` for prokaryotic protein-coding gene prediction, with gene coordinates, nucleotide sequences and translated proteins as outputs. Functional annotation is separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
